@@ -1,0 +1,171 @@
+
+SIMULADOR 3D - AV. LOS HÉROES CON AV. SAN JUAN
+GUÍA DE INSTALACIÓN PASO A PASO
+─────────────────────────────────────────────────────────────
+
+REQUISITOS PREVIOS
+─────────────────────────────────────────────────────────────
+
+1. Python 3.7 o superior instalado
+   Verifica con: python --version
+
+2. pip (gestor de paquetes de Python)
+   Verifica con: pip --version
+
+3. Al menos 200 MB de espacio en disco
+
+─────────────────────────────────────────────────────────────
+
+INSTALACIÓN (Método 1 - Simple)
+─────────────────────────────────────────────────────────────
+
+PASO 1: Abre la terminal/CMD en la carpeta del proyecto
+
+PASO 2: Instala las dependencias
+   pip install -r requirements.txt
+
+PASO 3: Ejecuta el simulador
+   python main.py
+
+─────────────────────────────────────────────────────────────
+
+INSTALACIÓN (Método 2 - Con Entorno Virtual)
+─────────────────────────────────────────────────────────────
+
+PASO 1: Crea un entorno virtual
+   python -m venv venv
+
+PASO 2: Activa el entorno virtual
+
+   En Windows:
+   venv\Scripts\activate
+
+   En Linux/Mac:
+   source venv/bin/activate
+
+PASO 3: Instala las dependencias
+   pip install -r requirements.txt
+
+PASO 4: Ejecuta el simulador
+   python main.py
+
+─────────────────────────────────────────────────────────────
+
+SOLUCIÓN DE PROBLEMAS COMUNES
+─────────────────────────────────────────────────────────────
+
+PROBLEMA: "No module named 'OpenGL'"
+SOLUCIÓN:
+   pip install PyOpenGL PyOpenGL-accelerate
+
+PROBLEMA: "pygame not found"
+SOLUCIÓN:
+   pip install pygame
+
+PROBLEMA: "Error de permisos"
+SOLUCIÓN:
+   pip install --user -r requirements.txt
+
+PROBLEMA: "Python no reconocido"
+SOLUCIÓN:
+   - En Windows: Usa 'py' en lugar de 'python'
+   - Verifica que Python esté en el PATH del sistema
+
+─────────────────────────────────────────────────────────────
+
+PRIMEROS PASOS
+─────────────────────────────────────────────────────────────
+
+1. Al iniciar, verás la intersección desde arriba
+
+2. Espera 10-15 segundos para que aparezcan los primeros vehículos
+
+3. Presiona C para cambiar de cámara:
+   - Aérea: Vista desde arriba
+   - Orbital: Rotación automática
+   - FPS: Vista fija
+
+4. Observa el HUD en la esquina superior izquierda con las estadísticas
+
+5. Presiona ESC para salir y ver el reporte completo
+
+─────────────────────────────────────────────────────────────
+
+CONFIGURACIÓN INICIAL RECOMENDADA
+─────────────────────────────────────────────────────────────
+
+Para tu primera simulación, usa estos valores en config.py:
+
+DENSIDAD_TRAFICO = 0.5          # Tráfico moderado
+PROBABILIDAD_ACCIDENTE = 0.025  # Riesgo alto (como la zona real)
+TIEMPO_SEMAFORO_VERDE = 180     # 3 segundos
+NUM_CARRILES_POR_DIRECCION = 3  # Ya configurado para Av. Los Héroes
+
+─────────────────────────────────────────────────────────────
+
+REALIZAR TU PRIMER ANÁLISIS
+─────────────────────────────────────────────────────────────
+
+1. Ejecuta: python main.py
+
+2. Deja correr por 3-5 minutos
+
+3. Observa:
+   - ¿Dónde ocurren más accidentes?
+   - ¿Cuál es la tasa de accidentes?
+   - ¿Se forman cuellos de botella?
+
+4. Presiona ESC para ver el reporte final
+
+5. Anota los resultados
+
+6. Modifica config.py (ej: aumenta tiempo de semáforo verde)
+
+7. Ejecuta nuevamente y compara resultados
+
+─────────────────────────────────────────────────────────────
+
+OBJETIVOS DE APRENDIZAJE
+─────────────────────────────────────────────────────────────
+
+Con este simulador puedes:
+
+Identificar puntos críticos de accidentes
+Evaluar efectividad de semáforos
+Comparar diferentes configuraciones de tráfico
+Proponer mejoras basadas en datos
+Visualizar patrones de flujo vehicular
+
+═══════════════════════════════════════════════════════════════
+
+VERIFICACIÓN DE INSTALACIÓN
+─────────────────────────────────────────────────────────────
+
+Ejecuta esto para verificar que todo funciona:
+
+python -c "import pygame; import OpenGL.GL; print('✓ Todo OK!')"
+
+Si ves "✓ Todo OK!" estás listo para comenzar!
+
+─────────────────────────────────────────────────────────────
+
+ESTRUCTURA DE ARCHIVOS
+─────────────────────────────────────────────────────────────
+
+simulador_trafico/
+│
+├── main.py          ← EJECUTA ESTE ARCHIVO
+├── config.py        ← MODIFICA PARÁMETROS AQUÍ
+├── requirements.txt
+├── README.md
+│
+├── motor_grafico/   (No modificar)
+├── simulacion/      (No modificar)
+├── entorno/         (No modificar)
+└── util/            (No modificar)
+
+─────────────────────────────────────────────────────────────
+
+¡Listo! Ahora puedes ejecutar:
+
+    python main.py
